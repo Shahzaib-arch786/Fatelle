@@ -1,43 +1,75 @@
 # Fatelle
 
-**Find the story that feels like yours**
+**Find the story that feels like yours.**
 
-A Next.js + Tailwind starter for a novel discovery platform featuring Urdu and English books.
+Fatelle helps readers discover Urdu and English novels by mood, genre and trope.
+
+**Live site:** https://fatelle-hazel.vercel.app/
+
+## Features
+
+- Step-by-step quiz that recommends books and shows why each one matches
+- Explore page with search and filters
+- Separate Urdu and English libraries
+- Book pages with covers, story details, reading or search links and similar books
+- Animations and a responsive, feminine design
+
+## Built with
+
+- [Next.js](https://nextjs.org/) (App Router)
+- [React](https://react.dev/)
+- [Tailwind CSS](https://tailwindcss.com/)
+- Deployed on [Vercel](https://vercel.com/)
 
 ## Run locally
 
-Requirements: Node.js 18+
+You need [Node.js](https://nodejs.org/) 18.17 or newer.
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open http://localhost:3000.
+Then open http://localhost:3000.
 
-## Included in this starter
+## Project structure
 
-- Responsive feminine pastel homepage
-- Explore page with search and filters
-- Separate Urdu and English library pages
-- Preference selection page
-- Individual novel detail routes
-- Starter catalogue containing the 70 entries supplied for the MVP
+```
+app/              Pages and global styles
+components/       Header, book card and cover
+data/novels.js    Book catalogue
+data/links.js     Reading link for each book
+data/summaries/   Story details (urdu.txt, english.txt, dark.txt)
+public/covers/    Cover images, named by book ID
+```
 
-## Important content notes
+## Editing content
 
-The catalogue currently stores only supplied titles, authors and tags. It intentionally does not invent summaries, page counts, endings, cover images or reading URLs.
+**Add a book:** add it to `data/novels.js`.
 
-Before publishing:
-1. Add verified cover image URLs or locally licensed cover assets.
-2. Research and verify spoiler-free summaries and edition-specific page counts.
-3. Add authorized free reading or borrowing links only.
-4. Add appropriate content warnings, especially for mature/dark romance titles.
-5. Review the catalogue metadata and correct any author/title/series details as needed.
+**Add a cover:** save a JPG in `public/covers/`, named with the book ID, for example `devta.jpg`.
 
-## Next development steps
+**Add a reading link:** paste it next to the book ID in `data/links.js`. Books without a link show a "Find a copy" button.
 
-- Implement a matching-based recommendation results page (the preferences page currently links to Explore).
-- Add verified external reading sources to the novel data.
-- Add admin editing and persistent storage if needed.
-- Add accessibility and cross-browser testing.
+**Add story details:** add an entry to a file in `data/summaries/`, keeping this format. The title should match the catalogue.
+
+```
+1. Book Title
+
+Short Description:
+...
+
+Tropes & Story Elements: ...
+
+Themes: ...
+
+---
+```
+
+## Content notice
+
+Some books, especially dark romance, deal with mature and distressing themes. Check the content notes before reading.
+
+## Credits
+
+Book titles and cover art belong to their respective authors, illustrators and publishers. Fatelle does not host book files.
