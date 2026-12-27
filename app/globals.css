@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #fff7fb; color: #43184f; }
+::selection { background: #f5d7e4; color: #49384c; }
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid #7440e0; outline-offset: 3px; }
+body { background: #fff0f7 url("/bloom.svg"); }
+.hero { background: url("/bloom.svg"), linear-gradient(120deg, #dfd0ff, #ffbdda, #f0e8ff); background-size: 260px, 200% 200%; animation: drift 14s ease-in-out infinite alternate; }
+@keyframes drift { to { background-position: 260px 260px, 100% 100%; } }
+.float { animation: float 5s ease-in-out infinite; }
+@keyframes float { 50% { transform: translateY(-14px); } }
+.rise { animation: rise .45s ease both; }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+.pop { animation: pop .3s ease; }
+@keyframes pop { 50% { transform: scale(1.12); } }
+.cover { transform-origin: left; transition: transform .35s; }
+a:hover .cover { transform: perspective(700px) rotateY(-18deg); }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } a:hover .cover { transform: none; } }
